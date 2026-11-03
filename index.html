@@ -6,6 +6,7 @@
 <title>Elas em Evidência — 5 de dezembro de 2026</title>
 <meta name="description" content="Um encontro presencial para mulheres que decidiram assumir o protagonismo da própria história. 5 de dezembro de 2026, das 15h às 21h.">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Elas em Evidência — 5 de dezembro de 2026">
@@ -26,20 +27,7 @@
   --on-navy:#EAF0FF; --on-navy-m:#B4C0E3;
   --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Jost","Avenir Next","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#0C1433; --hero:#0C1433; --tint:#101A40; --navy:#14246A; --navy-d:#08102E;
-    --ink:#EAF0FF; --muted:#A9B5D8; --line:#26346A; --card:#121C47; --gold-t:#E6BE6E; --frame:#5B5230;
-    --btn-bg:#E6BE6E; --btn-ink:#0A1740; --link:#9DB8F5; color-scheme:dark;
-  }
-  /* Topo e hero sempre brancos, mesmo no modo escuro */
-  .top,.hero{
-    --hero:#FFFFFF; --ink:#14214A; --muted:#566086; --line:#E1E5F0; --card:#FFFFFF;
-    --gold-t:#8A5A1C; --frame:#E9D7AE; --btn-bg:#0F2158; --btn-ink:#FFFFFF; --link:#2D55B4;
-    color-scheme:light; color:var(--ink);
-  }
+  color-scheme:only light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -229,7 +217,6 @@ body:has(dialog[open]){overflow:hidden}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--muted);line-height:1.5}
 .check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--navy)}
 .err{min-height:22px;font-size:16px;color:#B3261E}
-@media (prefers-color-scheme:dark){.err{color:#FF9D96}}
 #step2{display:grid;gap:18px}
 .pay-box{display:grid;gap:16px;justify-items:center;text-align:center}
 .pay-box h3{font-size:30px}
@@ -585,7 +572,7 @@ const brl = n => "R$ " + n.toFixed(2).replace(".", ",");
 const TIPOS = {
   pix:    { valor: 229.90, minimo: 1, dica: "Preencha seus dados. Em seguida mostramos o QR Code do Pix." },
   cartao: { valor: 249.90, minimo: 1, dica: "Preencha seus dados. Em seguida você segue para o pagamento no cartão, em até 3x sem juros." },
-  grupo:  { valor: 197.50, minimo: 3, dica: "Para 3 ou mais pessoas. Cada pessoa paga o próprio ingresso, no Pix ou no cartão (até 3x sem juros). Preencha os dados de cada uma: cada pessoa recebe o próprio convite por e-mail." }
+  grupo:  { valor: 197.50, minimo: 3, dica: "Para 3 ou mais pessoas. Cada pessoa paga o próprio ingresso, no Pix ou no cartão (até 3x sem juros). Preencha nome, e-mail e WhatsApp de cada uma: cada pessoa recebe o próprio convite por e-mail." }
 };
 const MAX_GRUPO = 10;
 
@@ -648,7 +635,7 @@ function buildPeople(){
     fs.appendChild(lg);
     fs.appendChild(field("Nome completo", "text", "nome", i, i === 0 ? "name" : "off"));
     fs.appendChild(field("E-mail", "email", "email", i, i === 0 ? "email" : "off", "para receber o convite"));
-    if (i === 0) fs.appendChild(field("WhatsApp com DDD", "tel", "whats", i, "tel", "(89) 90000-0000"));
+    fs.appendChild(field("WhatsApp com DDD", "tel", "whats", i, i === 0 ? "tel" : "off", "(89) 90000-0000"));
     box.appendChild(fs);
   });
   const add = $("#addP"); add.hidden = !(tipo === "grupo" && pessoas.length < MAX_GRUPO);
@@ -669,7 +656,7 @@ function validar(){
     const em = p.email.trim().toLowerCase();
     if (emails.has(em)) return "Cada pessoa precisa de um e-mail diferente.";
     emails.add(em);
-    if (i === 0 && p.whats.replace(/\D/g, "").length < 10) return quem + "digite o WhatsApp com DDD.";
+    if (p.whats.replace(/\D/g, "").length < 10) return quem + "digite o WhatsApp com DDD.";
   }
   if (!$("#aceite").checked) return "Marque a caixa de concordância para continuar.";
   return "";
@@ -695,7 +682,7 @@ $("#regForm").addEventListener("submit", async e => {
   try {
     const res = await fetch(API_URL, { method: "POST", redirect: "follow", body: JSON.stringify({
       acao: "cadastro", tipo, aceite: true, hp: $("#hp").value,
-      pessoas: pessoas.map((p, i) => ({ nome: p.nome.trim(), email: p.email.trim(), whats: i === 0 ? p.whats.trim() : "" }))
+      pessoas: pessoas.map((p, i) => ({ nome: p.nome.trim(), email: p.email.trim(), whats: p.whats.trim() }))
     }) });
     j = await res.json();
   } catch(_){ j = { ok: false, erro: "rede" }; }
