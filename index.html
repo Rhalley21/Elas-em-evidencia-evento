@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elas em Evidência — 5 de dezembro de 2026</title>
-<meta name="description" content="Um encontro presencial para mulheres que decidiram assumir o protagonismo da própria história. 5 de dezembro de 2026, das 15h às 21h.">
+<title>Elas em Evidência — 16 de janeiro de 2027</title>
+<meta name="description" content="Um encontro presencial para mulheres que decidiram assumir o protagonismo da própria história. 16 de janeiro de 2027, das 15h às 21h.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Elas em Evidência — 5 de dezembro de 2026">
+<meta property="og:title" content="Elas em Evidência — 16 de janeiro de 2027">
 <meta property="og:description" content="Um encontro presencial para mulheres que decidiram assumir o protagonismo da própria história. Sábado, das 15h às 21h.">
 <meta property="og:image" content="https://rhalley21.github.io/Elas-em-evidencia-evento/capa.jpg">
 <meta property="og:url" content="https://rhalley21.github.io/Elas-em-evidencia-evento/">
@@ -237,6 +237,26 @@ body:has(dialog[open]){overflow:hidden}
   .sheet-top h2{font-size:28px}
 }
 
+/* Eu vou evidenciar */
+.vou{padding-bottom:80px;overflow:hidden}
+.carousel{margin-top:44px;overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:passa 60s linear infinite}
+.carousel:hover .track,.carousel:focus-within .track{animation-play-state:paused}
+.faces{list-style:none;margin:0;padding:0 7px;display:flex;gap:14px}
+.faces li{flex:none;width:150px}
+.faces img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;border-radius:999px 999px 14px 14px;background:var(--navy-d);box-shadow:0 0 0 1.5px var(--gold-l)}
+@keyframes passa{to{transform:translateX(-50%)}}
+@media (min-width:900px){
+  .faces{gap:24px;padding:0 12px}
+  .faces li{width:210px}
+  .track{animation-duration:80s}
+}
+@media (prefers-reduced-motion:reduce){
+  .carousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .track{animation:none}
+  .faces[aria-hidden="true"]{display:none}
+}
+
 /* Telas maiores */
 @media (min-width:900px){
   body{font-size:22px}
@@ -275,7 +295,7 @@ body:has(dialog[open]){overflow:hidden}
 
 <header class="top">
   <div class="wrap">
-    <span class="when"><svg class="star" aria-hidden="true"><use href="#star"/></svg>05 · 12 · 2026</span>
+    <span class="when"><svg class="star" aria-hidden="true"><use href="#star"/></svg>16 · 01 · 2027</span>
     <nav aria-label="Principal">
       <a href="#sobre">O encontro</a>
       <a href="#experiencia">Experiência</a>
@@ -291,8 +311,8 @@ body:has(dialog[open]){overflow:hidden}
     <div class="wrap">
       <div class="frame"><img src="logo.jpg" width="760" height="546" alt="Elas em Evidência" fetchpriority="high"></div>
       <div class="copy">
-        <h1 class="sr-only">Elas em Evidência — 5 de dezembro de 2026</h1>
-        <p class="date">5 de <em>dezembro</em></p>
+        <h1 class="sr-only">Elas em Evidência — 16 de janeiro de 2027</h1>
+        <p class="date">16 de <em>janeiro</em></p>
         <div class="rule" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
         <p class="meta">Sábado · das 15h às 21h<br>Encontro presencial</p>
         <p class="lead">Uma experiência para mulheres que decidiram assumir o protagonismo da própria história.</p>
@@ -430,6 +450,60 @@ body:has(dialog[open]){overflow:hidden}
     </div>
   </section>
 
+  <section id="vou" class="navy vou">
+    <div class="wrap center narrow">
+      <div class="rule" aria-hidden="true" style="margin-bottom:34px"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
+      <h2 style="margin-inline:auto">Eu vou <em>evidenciar</em></h2>
+      <p class="lead">Mulheres que já escolheram estar nesse encontro.</p>
+    </div>
+    <div class="carousel" role="group" aria-label="Participantes do Elas em Evidência">
+      <div class="track">
+      <ul class="faces">
+        <li><img src="participantes/01.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/02.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/03.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/04.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/05.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/06.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/07.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/08.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/09.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/10.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/11.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/12.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/13.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/14.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/15.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/16.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/17.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/18.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/19.jpg" width="600" height="720" alt="Participante do Elas em Evidência" loading="lazy" decoding="async"></li>
+      </ul>
+      <ul class="faces" aria-hidden="true">
+        <li><img src="participantes/01.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/02.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/03.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/04.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/05.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/06.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/07.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/08.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/09.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/10.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/11.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/12.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/13.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/14.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/15.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/16.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/17.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/18.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="participantes/19.jpg" width="600" height="720" alt="" loading="lazy" decoding="async"></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="ingressos">
     <div class="wrap">
       <div class="narrow">
@@ -439,7 +513,7 @@ body:has(dialog[open]){overflow:hidden}
       </div>
 
       <dl class="info">
-        <div><dt>Data</dt><dd>Sábado, 5 de dezembro</dd></div>
+        <div><dt>Data</dt><dd>Sábado, 16 de janeiro</dd></div>
         <div><dt>Horário</dt><dd>Das 15h às 21h</dd></div>
         <div><dt>Local</dt><dd class="teaser"><svg class="star" aria-hidden="true" style="width:12px;height:12px;margin-right:8px;vertical-align:2px"><use href="#star"/></svg>A divulgar<small>Um segredo, por enquanto.</small></dd></div>
         <div><dt>Inclui</dt><dd class="tbd">Será divulgado em breve</dd></div>
@@ -508,7 +582,7 @@ body:has(dialog[open]){overflow:hidden}
       <svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg>
       <h2>Você não precisa esperar por um novo ano para começar a fazer <em>novas escolhas.</em></h2>
       <p>Talvez o próximo passo não seja mudar tudo de uma vez. Talvez seja reservar um tempo para si, cuidar da sua mente, fortalecer sua conexão interior, estar em um novo ambiente, ouvir outras perspectivas e reconhecer que sua história ainda tem muitos caminhos possíveis.</p>
-      <p>No dia 5 de dezembro, queremos reunir mulheres dispostas a viver uma experiência de desenvolvimento, reflexão e conexão.</p>
+      <p>No dia 16 de janeiro, queremos reunir mulheres dispostas a viver uma experiência de desenvolvimento, reflexão e conexão.</p>
       <p class="statement" style="margin:28px auto 34px;max-width:none">Um encontro para reconhecer quem você é e decidir como deseja <em>continuar.</em></p>
       <div class="stack"><a class="btn gold" href="#ingressos">Quero garantir meu ingresso</a></div>
     </div>
@@ -519,14 +593,14 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap">
     <div class="rule" aria-hidden="true"><i></i><svg class="star"><use href="#star"/></svg><i></i></div>
     <p class="brand">Elas em Evidência</p>
-    <p>Sábado, 5 de dezembro de 2026 · das 15h às 21h</p>
+    <p>Sábado, 16 de janeiro de 2027 · das 15h às 21h</p>
     <p>Idealização: Leilane Mendes · Instituto Inetris</p>
     <p><a href="https://wa.me/558988075328?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Elas%20em%20Evid%C3%AAncia." target="_blank" rel="noopener">WhatsApp (89) 8807-5328</a> · <a href="mailto:inetris25@gmail.com">inetris25@gmail.com</a></p>
   </div>
 </footer>
 
 <div class="bar" id="bar" role="region" aria-label="Ingresso">
-  <div class="p"><small>Elas em Evidência</small><b>5 de dezembro</b></div>
+  <div class="p"><small>Elas em Evidência</small><b>16 de janeiro</b></div>
   <a class="btn" data-pay="pix" href="#ingressos">Garantir ingresso</a>
 </div>
 
@@ -562,7 +636,7 @@ const PIX_CODIGO = {
   pix: "00020101021126360014BR.GOV.BCB.PIX0114612415890001045204000053039865406229.905802BR5907INETRIS6015VALENCA DO PIAU62070503***63041820",
   grupo: "00020101021126360014BR.GOV.BCB.PIX0114612415890001045204000053039865406197.505802BR5907INETRIS6015VALENCA DO PIAU62070503***630483FC"
 };
-const EVENT_START = "2026-12-05T15:00:00-03:00";
+const EVENT_START = "2027-01-16T15:00:00-03:00";
 const WHATS = "558988075328";
 /* ======================== */
 
@@ -583,7 +657,7 @@ const MAX_GRUPO = 10;
 })();
 
 /* Convite por WhatsApp no cartão do grupo */
-$("#share").href = "https://wa.me/?text=" + encodeURIComponent("Vem comigo no Elas em Evidência, dia 5 de dezembro! " + location.href.split("#")[0]);
+$("#share").href = "https://wa.me/?text=" + encodeURIComponent("Vem comigo no Elas em Evidência, dia 16 de janeiro! " + location.href.split("#")[0]);
 
 /* ---------- Janela de compra ---------- */
 const dlg = $("#pay");
@@ -746,7 +820,7 @@ function mostrarPagamento(j){
       const set = k => { bp.setAttribute("aria-pressed", String(k === "pix")); bc.setAttribute("aria-pressed", String(k === "cartao")); area.replaceChildren(k === "pix" ? blocoPix("grupo", valor) : blocoCartao(LINK_CARTAO_GRUPO, valor, 3)); };
       bp.onclick = () => set("pix"); bc.onclick = () => set("cartao");
       m.append(bp, bc); s2.appendChild(m); s2.appendChild(area); set("pix");
-      const msg = "Oi! Vamos juntas ao Elas em Evidência, dia 5 de dezembro. Cada pessoa paga o próprio ingresso (" + brl(valor) + ").\n\nPix (copia e cola):\n" + PIX_CODIGO.grupo + "\n\nCartão, em até 3x sem juros:\n" + LINK_CARTAO_GRUPO + "\n\nPague no seu nome, para a organização identificar o seu pagamento. Mais informações: " + location.href.split("#")[0];
+      const msg = "Oi! Vamos juntas ao Elas em Evidência, dia 16 de janeiro. Cada pessoa paga o próprio ingresso (" + brl(valor) + ").\n\nPix (copia e cola):\n" + PIX_CODIGO.grupo + "\n\nCartão, em até 3x sem juros:\n" + LINK_CARTAO_GRUPO + "\n\nPague no seu nome, para a organização identificar o seu pagamento. Mais informações: " + location.href.split("#")[0];
       const zap = el("a", "btn block outline", "Enviar para as outras pessoas pelo WhatsApp");
       zap.href = "https://wa.me/?text=" + encodeURIComponent(msg); zap.target = "_blank"; zap.rel = "noopener";
       s2.appendChild(zap);
